@@ -1,5 +1,5 @@
 ---
-title: "David Tibet: Split the wood, and I am there"
+title: "David Tibet: Split the wood, and he’s there"
 date: 2026-12-22
 slug: david-tibet
 temata: ["Art", "Music"]
