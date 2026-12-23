@@ -1,0 +1,25 @@
+{{/* Přehled textů: stejný na /texty/ i na hlavní adrese. Předává se stránka /texty. */}}
+{{ $texts := partial "rozdelit.html" .RegularPages }}
+{{ partial "home/obrazek.html" . }}
+<h1 class="sr-only">{{ .Title }}</h1>
+<section class="prose dark:prose-invert">{{ .Content }}</section>
+{{ partial "filtry.html" (dict "pages" .RegularPages "druhy" (slice "media" "temata" "podtemata")) }}
+{{ with $texts.own }}
+  <h2 class="list-heading">{{ i18n "own" }}</h2>
+  {{ range . }}{{ partial "article-link.html" . }}{{ end }}
+{{ end }}
+{{ with $texts.elsewhere }}
+  {{ $limit := site.Params.homepage.recentLimit | default 10 }}
+  <h2 class="list-heading">{{ i18n "elsewhere" }}</h2>
+  {{ range first $limit . }}{{ partial "article-link.html" . }}{{ end }}
+  {{ with after $limit . }}
+    <details class="more">
+      <summary>{{ i18n "more" }}</summary>
+      {{ $year := 0 }}
+      {{ range . }}
+        {{ if ne .Date.Year $year }}{{ $year = .Date.Year }}<p class="list-year">{{ $year }}</p>{{ end }}
+        {{ partial "article-link.html" . }}
+      {{ end }}
+    </details>
+  {{ end }}
+{{ end }}

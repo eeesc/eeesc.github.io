@@ -1,18 +1,1 @@
-{{ define "main" }}
-  {{ $texts := partial "rozdelit.html" .RegularPages }}
-  <h1 class="mt-0 text-4xl font-extrabold">{{ .Title }}</h1>
-  <section class="prose dark:prose-invert">{{ .Content }}</section>
-  {{ partial "filtry.html" (dict "pages" .RegularPages "druhy" (slice "media" "temata" "podtemata")) }}
-  {{ with $texts.own }}
-    <h2 class="list-heading">{{ i18n "own" }}</h2>
-    {{ range . }}{{ partial "article-link.html" . }}{{ end }}
-  {{ end }}
-  {{ with $texts.elsewhere }}
-    <h2 class="list-heading">{{ i18n "elsewhere" }}</h2>
-    {{ $year := 0 }}
-    {{ range . }}
-      {{ if ne .Date.Year $year }}{{ $year = .Date.Year }}<p class="list-year">{{ $year }}</p>{{ end }}
-      {{ partial "article-link.html" . }}
-    {{ end }}
-  {{ end }}
-{{ end }}
+{{ define "main" }}{{ partial "prehled.html" . }}{{ end }}

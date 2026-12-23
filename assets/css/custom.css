@@ -13,13 +13,12 @@ body footer > .flex { flex-direction: column; }
 .site-header { padding: 3rem 0 2.5rem; }
 .site-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.25rem; font-weight: 400; }
-.site-header nav a:hover, .filters a:hover, .all-link a:hover,
+.site-header nav a:hover, .filters a:hover,
 .read-original a, .machine-note a { text-decoration: underline; text-underline-offset: 3px; }
 .site-social { display: inline-flex; gap: .75rem; }
 .site-lang { font-weight: 700; }
 .filters p { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .9rem; margin: .4rem 0; font-size: .95rem; }
 .filters span { font-weight: 600; }
-.all-link { margin-top: 2.5rem; font-weight: 600; }
 .read-original { margin-top: 1rem; font-weight: 600; }
 .machine-note { margin-top: 1rem; font-style: italic; }
 /* Štítek „Koncept“ pod titulkem článku */
@@ -64,11 +63,11 @@ body footer > .flex { flex-direction: column; }
 
 /* Štítky: sbalené pod nenápadným odkazem */
 .filters { margin: .75rem 0 1.5rem; }
-.filters summary { display: inline-block; cursor: pointer; font-size: .85rem; color: rgb(var(--color-neutral-400)); list-style: none; }
-.filters summary::-webkit-details-marker { display: none; }
-.filters summary::after { content: " +"; }
-.filters[open] summary::after { content: " −"; }
-.filters summary:hover { color: rgb(var(--color-neutral)); }
+.filters summary, .more summary { display: inline-block; cursor: pointer; font-size: .85rem; color: rgb(var(--color-neutral-400)); list-style: none; }
+.filters summary::-webkit-details-marker, .more summary::-webkit-details-marker { display: none; }
+.filters summary::after, .more summary::after { content: " +"; }
+.filters[open] summary::after, .more[open] summary::after { content: " −"; }
+.filters summary:hover, .more summary:hover { color: rgb(var(--color-neutral)); }
 .filters p { font-size: .85rem; color: rgb(var(--color-neutral-400)); }
 
 /* Obrázek na úvodní stránce */
@@ -76,3 +75,10 @@ body footer > .flex { flex-direction: column; }
 .home-image img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
 .home-image figcaption { margin-top: .6rem; font-size: .8rem; color: rgb(var(--color-neutral-400)); }
 .home-image figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Nadpis jen pro čtečky a vyhledávače */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Starší texty odjinud, sbalené */
+.more { margin-top: 2rem; }
+.more summary { font-size: 1rem; }

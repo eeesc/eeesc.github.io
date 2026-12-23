@@ -1,5 +1,5 @@
 ---
 title: "Jonáš Kucharský"
+# Úvodní text je v texty/_index.md; vyhledávače berou jako hlavní tuhle adresu:
+canonicalUrl: "https://eeesc.github.io/texty/"
 ---
-
-Píšu o hudbě, technologiích a kultuře. Tady je na jednom místě to, co mi vyšlo jinde, i texty, které vznikly jen pro tenhle web.

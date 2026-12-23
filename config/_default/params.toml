@@ -15,8 +15,8 @@ mainSections = ["texty"]
   showScrollToTop = false
 
 [homepage]
+  recentLimit = 10    # kolik textů odjinud je vidět, než se rozklikne zbytek
   layout = "custom"   # layouts/_partials/home/custom.html
-  recentLimit = 10
 
 [article]
   showDate = true

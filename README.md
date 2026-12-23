@@ -29,7 +29,9 @@ Menu, projekty a sociální sítě: `config/_default/menus.cs.toml` a `menus.en.
 
 Repozitář pro bezplatné GitHub Pages musí být veřejný, takže v něm budou vidět i koncepty. Nedávejte sem placené články ani nic, co ještě nemá ven.
 
-## Obrázek na úvodní stránce
+## Úvodní stránka a obrázek
+
+Hlavní adresa a `/texty/` ukazují totéž: obrázek, úvodní text, filtr, původní texty a nejnovější texty odjinud; starší se rozkliknou (počet nastavuje `recentLimit` v `config/_default/params.toml`). Šablona je `layouts/_partials/prehled.html`, úvodní text je v `content/texty/_index.md` a `_index.en.md`.
 
 1. Nový obrázek uložte do `assets/uvodni/` (ideálně aspoň 1600 px na šířku).
 2. V `data/uvodni_obrazek.yaml` přepište název souboru, popisek, popis pro nevidomé a odkaz na zdroj.
