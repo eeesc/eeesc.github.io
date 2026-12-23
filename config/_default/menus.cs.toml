@@ -17,23 +17,22 @@
   url = "https://zvuk.nfa.cz"
   weight = 20
 
-# ZÁSTUPNÉ ODKAZY / PLACEHOLDERS: nahraďte "#" skutečnou adresou. Dokud je tam "#", ikona se na webu neukazuje.
-# Ikony: themes/congo/assets/icons
+# Sítě a kontakt. Ikony: themes/congo/assets/icons. Dokud je url "#", ikona se na webu neukazuje.
 [[social]]
   name = "Instagram"
-  url = "#"
+  url = "https://www.instagram.com/jonaskucharsky/"
   weight = 10
   [social.params]
     icon = "instagram"
 [[social]]
   name = "Bluesky"
-  url = "#"
+  url = "https://bsky.app/profile/eeescc.bsky.social"
   weight = 20
   [social.params]
     icon = "bluesky"
 [[social]]
-  name = "LinkedIn"
-  url = "#"
+  name = "X"
+  url = "https://x.com/Euchrid_Escrow"
   weight = 30
   [social.params]
-    icon = "linkedin"
+    icon = "x-twitter"

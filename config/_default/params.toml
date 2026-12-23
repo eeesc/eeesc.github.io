@@ -9,7 +9,7 @@ mainSections = ["texty"]
   layout = "custom"   # layouts/_partials/header/custom.html
 
 [footer]
-  showCopyright = true
+  showCopyright = false
   showThemeAttribution = true
   showAppearanceSwitcher = false
   showScrollToTop = false
