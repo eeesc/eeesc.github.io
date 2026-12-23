@@ -1,4 +1,4 @@
-{{- /* Kopie themes/congo/layouts/baseof.html (v2.14.0), jediná změna: třída "dark" napevno, aby byl web černý i bez JavaScriptu */ -}}
+{{- /* Kopie themes/congo/layouts/baseof.html (v2.14.0), změny: třída "dark" napevno, aby byl web černý i bez JavaScriptu, a data-text pro počítadlo */ -}}
 {{- partial "functions/warnings.html" .Site -}}
 {{- partial "functions/init.html" . -}}
 <!doctype html>
@@ -6,6 +6,7 @@
   lang="{{- site.Language.Locale | default "" -}}"
   dir="{{- site.Language.Direction | default "ltr" -}}"
   class="scroll-smooth dark"
+  {{ if and .IsPage (eq .Section "texty") }}{{ if not (partial "jinde.html" .) }}data-text="{{ partial "klic.html" . }}"{{ end }}{{ end }}
   data-default-appearance="{{- .Site.Params.defaultAppearance | default "light" -}}"
   data-auto-appearance="{{- .Site.Params.autoSwitchAppearance | default "true" -}}"
 >

@@ -61,3 +61,13 @@ Odstavec, kterým má Saturn proplout…
 Když se značky smažou, zůstane obyčejný text. Při omezených animacích, tisku nebo vypnutém JavaScriptu se efekt nespustí. Uvnitř používejte jen odstavce, tučné písmo, kurzívu a odkazy.
 
 Řádky rozměřuje [Pretext](https://github.com/chenglou/pretext) 1.0.0 (licence MIT), uložený v `assets/js/pretext/`.
+
+## Počítadlo návštěv
+
+Zveřejněný web počítá anonymně návštěvy, čtení původních textů a kliknutí na texty odjinud a na projekty (`assets/js/pocitadlo.js`, služba Abacus, bez cookies). Na webu čísla vidět nejsou, vypíše je:
+
+```bash
+python3 scripts/navstevy.py
+```
+
+Když přejmenujete soubor textu, začne se počítat od nuly. Místní náhled se nepočítá.

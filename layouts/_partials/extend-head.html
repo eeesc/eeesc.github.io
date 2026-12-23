@@ -1,0 +1,1 @@
+{{ with resources.Get "js/pocitadlo.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}

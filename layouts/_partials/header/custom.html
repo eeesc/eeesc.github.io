@@ -3,7 +3,7 @@
   <div class="site-title">{{ partial "logo.html" . }}</div>
   <nav aria-label="{{ .Site.Title }}">
     {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
-    {{ range .Site.Menus.projects }}<a href="{{ .URL }}" rel="external">{{ .Name }}&nbsp;↗</a>{{ end }}
+    {{ range .Site.Menus.projects }}<a href="{{ .URL }}" data-count="{{ path.Base .URL }}" rel="external">{{ .Name }}&nbsp;↗</a>{{ end }}
     {{/* Sítě se zástupným odkazem "#" se neukazují */}}
     {{ with where .Site.Menus.social "URL" "ne" "#" }}<span class="site-social">
       {{ range . }}<a href="{{ .URL }}" rel="me" title="{{ .Name }}" aria-label="{{ .Name }}">{{ partial "icon.html" .Params.icon }}</a>{{ end }}

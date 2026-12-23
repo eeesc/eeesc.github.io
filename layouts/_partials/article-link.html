@@ -2,7 +2,7 @@
 {{ $elsewhere := partial "jinde.html" . }}
 <article class="item {{ if $elsewhere }}item-elsewhere{{ else }}item-own{{ end }}">
   <h3>
-    {{ with .Params.externalUrl }}<a href="{{ . }}" target="_blank" rel="external noopener" title="{{ i18n "list.externalurl_title" }}">{{ $.Title }}&nbsp;↗</a>
+    {{ with .Params.externalUrl }}<a href="{{ . }}" data-count="{{ partial "klic.html" $ }}" target="_blank" rel="external noopener" title="{{ i18n "list.externalurl_title" }}">{{ $.Title }}&nbsp;↗</a>
     {{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
     {{ if .Draft }}<small>[{{ i18n "article.draft" }}]</small>{{ end }}
   </h3>
