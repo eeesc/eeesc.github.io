@@ -1,0 +1,11 @@
+locale = "cs"
+label = "Čeština"
+weight = 1
+title = "Jonáš Kucharský"   # pracovní název webu
+
+[params]
+  dateFormat = "2. 1. 2006"
+  description = "Texty o hudbě, technologiích a kultuře."
+
+[params.author]
+  name = "Jonáš Kucharský"

@@ -1,0 +1,10 @@
+{{/* Nahrazuje šablonu Congo: jen titulek a údaje; texty odjinud jsou menší a šedé. */}}
+{{ $elsewhere := partial "jinde.html" . }}
+<article class="item {{ if $elsewhere }}item-elsewhere{{ else }}item-own{{ end }}">
+  <h3>
+    {{ with .Params.externalUrl }}<a href="{{ . }}" target="_blank" rel="external noopener" title="{{ i18n "list.externalurl_title" }}">{{ $.Title }}&nbsp;↗</a>
+    {{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    {{ if .Draft }}<small>[{{ i18n "article.draft" }}]</small>{{ end }}
+  </h3>
+  <div class="item-meta">{{ partial "article-meta.html" . }}</div>
+</article>

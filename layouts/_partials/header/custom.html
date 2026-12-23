@@ -1,0 +1,18 @@
+{{ $.Scratch.Set "localeCount" 1 }}{{/* přepínač jazyka už nebude v patičce */}}
+<header class="site-header print:hidden">
+  <div class="site-title">{{ partial "logo.html" . }}</div>
+  <nav aria-label="{{ .Site.Title }}">
+    {{ range .Site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+    {{ range .Site.Menus.projects }}<a href="{{ .URL }}" rel="external">{{ .Name }}&nbsp;↗</a>{{ end }}
+    {{/* Sítě se zástupným odkazem "#" se neukazují */}}
+    {{ with where .Site.Menus.social "URL" "ne" "#" }}<span class="site-social">
+      {{ range . }}<a href="{{ .URL }}" rel="me" title="{{ .Name }}" aria-label="{{ .Name }}">{{ partial "icon.html" .Params.icon }}</a>{{ end }}
+    </span>{{ end }}
+    {{/* Jazyk: překlad téže stránky, jinak úvodní stránka druhého jazyka */}}
+    {{ range where .Site.Home.AllTranslations "Lang" "ne" .Lang }}
+      {{ $target := . }}
+      {{ range where $.Translations "Lang" .Lang }}{{ $target = . }}{{ end }}
+      <a class="site-lang" href="{{ $target.RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Lang | upper }}</a>
+    {{ end }}
+  </nav>
+</header>

@@ -1,0 +1,16 @@
+locale = "en"
+label = "English"
+weight = 2
+title = "Jonáš Kucharský"   # working title
+
+[permalinks.page]
+  texty = "/writing/:slug/"
+[permalinks.section]
+  texty = "/writing/"
+
+[params]
+  dateFormat = "2 January 2006"
+  description = "Writing on music, technology and culture."
+
+[params.author]
+  name = "Jonáš Kucharský"

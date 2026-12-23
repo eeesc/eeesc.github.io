@@ -1,0 +1,13 @@
+{{/* Rozdělí stránky na vlastní texty a texty odjinud, pořadí zachová.
+     V češtině přidá i vlastní texty, které zatím existují jen anglicky. */}}
+{{ $pages := . }}
+{{ if eq site.Language.Lang "cs" }}
+  {{ range site.Home.Translations }}
+    {{ range where .Site.RegularPages "Section" "texty" }}
+      {{ if and (not .Translations) (not (partial "jinde.html" .)) }}{{ $pages = $pages | append . }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $own := slice }}{{ $elsewhere := slice }}
+{{ range sort $pages "Date" "desc" }}{{ if partial "jinde.html" . }}{{ $elsewhere = $elsewhere | append . }}{{ else }}{{ $own = $own | append . }}{{ end }}{{ end }}
+{{ return dict "own" $own "elsewhere" $elsewhere }}

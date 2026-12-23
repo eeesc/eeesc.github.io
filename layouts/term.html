@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <h1 class="mt-0 text-4xl font-extrabold">{{ .Title }}</h1>
+  {{/* U tématu nabídne podtémata, která se v něm vyskytují */}}
+  {{ if eq .Data.Plural "temata" }}{{ partial "filtry.html" (dict "pages" .Pages "druhy" (slice "podtemata")) }}{{ end }}
+  {{ $year := 0 }}
+  {{ range .Pages }}
+    {{ if ne .Date.Year $year }}{{ $year = .Date.Year }}<p class="list-year">{{ $year }}</p>{{ end }}
+    {{ partial "article-link.html" . }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,37 @@
+colorScheme = "mono"   # assets/css/schemes/mono.css
+defaultAppearance = "dark" # web je vždy bílý na černém
+autoSwitchAppearance = false
+defaultThemeColor = "#000000"
+enableSearch = false
+mainSections = ["texty"]
+
+[header]
+  layout = "custom"   # layouts/_partials/header/custom.html
+
+[footer]
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = false
+  showScrollToTop = false
+
+[homepage]
+  layout = "custom"   # layouts/_partials/home/custom.html
+  recentLimit = 10
+
+[article]
+  showDate = true
+  showAuthor = false
+  showReadingTime = true
+  showPagination = false
+  showDraftLabel = true
+  showHeadingAnchors = false
+
+[list]
+  showSummary = false
+  groupByYear = true
+
+[taxonomy]
+  showTermCount = true
+
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]

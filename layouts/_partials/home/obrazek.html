@@ -1,0 +1,16 @@
+{{/* Obrázek na úvodní stránce; nastavuje se v data/uvodni_obrazek.yaml */}}
+{{ $o := hugo.Data.uvodni_obrazek }}{{ $lang := site.Language.Lang }}
+{{ with $o.soubor }}
+  {{ $path := printf "uvodni/%s" . }}
+  {{ $img := resources.Get $path }}
+  {{ if not $img }}{{ errorf "Úvodní obrázek assets/%s neexistuje (viz data/uvodni_obrazek.yaml)" $path }}{{ else }}
+    {{ $sizes := slice }}
+    {{ range slice 480 800 1600 }}{{ if lt . $img.Width }}{{ $sizes = $sizes | append ($img.Resize (printf "%dx webp q85" .)) }}{{ end }}{{ end }}
+    {{ if le $img.Width 1600 }}{{ $sizes = $sizes | append ($img.Resize (printf "%dx webp q85" $img.Width)) }}{{ end }}
+    {{ $set := slice }}{{ range $sizes }}{{ $set = $set | append (printf "%s %dw" .RelPermalink .Width) }}{{ end }}
+    <figure class="home-image">
+      <img src="{{ (index $sizes 0).RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 50rem) 47rem, calc(100vw - 3rem)" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ index $o.alt $lang }}">
+      {{ with index $o.popisek $lang }}<figcaption>{{ with $o.odkaz }}<a href="{{ . }}" rel="external">{{ end }}{{ . }}{{ with $o.odkaz }}</a>{{ end }}</figcaption>{{ end }}
+    </figure>
+  {{ end }}
+{{ end }}

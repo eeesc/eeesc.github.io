@@ -1,0 +1,8 @@
+{{- /* Obalí jeden nebo víc odstavců, kterými při scrollování stoupá Saturn. Viz assets/js/saturn.js */ -}}
+<div class="saturn">
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>
+{{- /* Modul se stejnou adresou prohlížeč spustí jen jednou, i když je na stránce víckrát */ -}}
+{{- with resources.Get "js/saturn.js" | js.Build (dict "minify" true "format" "esm" "target" "es2022") | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}"></script>
+{{- end -}}

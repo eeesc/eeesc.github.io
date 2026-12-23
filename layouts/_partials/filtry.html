@@ -1,0 +1,17 @@
+{{/* Média, témata a podtémata s počty, spočítané z předaných textů ("pages").
+     Sbalené, rozbalí se kliknutím. */}}
+<details class="filters">
+  <summary>{{ i18n "filter" }}</summary>
+  {{ range $tax := .druhy }}
+    {{ $counts := dict }}
+    {{ range $.pages }}{{ range index .Params $tax }}
+      {{ $counts = merge $counts (dict . (add 1 (index $counts . | default 0))) }}
+    {{ end }}{{ end }}
+    {{ $items := slice }}
+    {{ range $name, $n := $counts }}{{ $items = $items | append (dict "name" $name "n" $n) }}{{ end }}
+    {{ with $items }}
+      <p class="filter-{{ $tax }}"><span>{{ i18n (printf "filter_%s" $tax) }}:</span>
+        {{ range sort . "n" "desc" }}<a href="{{ printf "%s/%s/" $tax (.name | urlize) | relLangURL }}">{{ .name }}&nbsp;({{ .n }})</a>{{ end }}</p>
+    {{ end }}
+  {{ end }}
+</details>

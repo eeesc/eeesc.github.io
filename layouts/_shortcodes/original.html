@@ -1,0 +1,5 @@
+{{- /* Vloží text z druhé jazykové verze: všechno za značkou <!--more-->. Úpravy se tak dělají jen v originálu. */ -}}
+{{- $jazyk := .Page.Params.jazyk | default "en" -}}
+{{- range where .Page.Translations "Lang" $jazyk }}
+<div lang="{{ .Lang }}">{{ .ContentWithoutSummary }}</div>
+{{- end -}}

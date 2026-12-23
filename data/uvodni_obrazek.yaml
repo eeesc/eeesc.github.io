@@ -1,0 +1,11 @@
+# Obrázek na úvodní stránce. Nový soubor dejte do assets/uvodni/ a přepište údaje tady.
+# Když "soubor" necháte prázdný (""), obrázek se nezobrazí.
+soubor: "kittelsen-soria-moria.jpg"
+odkaz: "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen,_Soria_Moria.jpg"
+popisek:
+  cs: "Theodor Kittelsen: Soria Moria, 1900"
+  en: "Theodor Kittelsen: Soria Moria, 1900"
+# Popis pro nevidomé
+alt:
+  cs: "Poutník s holí a ranečkem na zádech stojí na skalnatém kopci a dívá se přes mlhavé údolí na zlatě zářící zámek na obzoru"
+  en: "A wanderer with a staff and a pack on his back stands on a rocky hill, looking across a misty valley at a castle glowing gold on the horizon"

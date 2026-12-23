@@ -1,0 +1,19 @@
+# Adresa se při publikování na GitHub Pages doplní automaticky.
+baseURL = "https://eeesc.github.io/"
+theme = "congo"
+defaultContentLanguage = "cs"
+enableRobotsTXT = true
+summaryLength = 0
+removePathAccents = true
+capitalizeListTitles = false
+
+[pagination]
+  pagerSize = 50
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[taxonomies]
+  medium = "media"
+  tema = "temata"
+  podtema = "podtemata"

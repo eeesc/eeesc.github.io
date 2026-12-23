@@ -1,0 +1,78 @@
+/* Jeden úzký sloupec uprostřed, vše na střed */
+body { max-width: 50rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+.site-header, #main-content, body footer { text-align: center; }
+#main-content .prose, #main-content .max-w-prose { max-width: 100%; }
+#main-content article.flex, #main-content h3.flex, #main-content h2.flex,
+#main-content section.flex-wrap { justify-content: center; }
+#main-content hr { margin-left: auto; margin-right: auto; }
+body footer > .flex { flex-direction: column; }
+
+/* Souvislý text článku zůstává zarovnaný vlevo, kvůli čtení */
+#main-content article > section.prose { text-align: left; }
+
+.site-header { padding: 3rem 0 2.5rem; }
+.site-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.25rem; font-weight: 400; }
+.site-header nav a:hover, .filters a:hover, .all-link a:hover,
+.read-original a, .machine-note a { text-decoration: underline; text-underline-offset: 3px; }
+.site-social { display: inline-flex; gap: .75rem; }
+.site-lang { font-weight: 700; }
+.filters p { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .9rem; margin: .4rem 0; font-size: .95rem; }
+.filters span { font-weight: 600; }
+.all-link { margin-top: 2.5rem; font-weight: 600; }
+.read-original { margin-top: 1rem; font-weight: 600; }
+.machine-note { margin-top: 1rem; font-style: italic; }
+/* Štítek „Koncept“ pod titulkem článku */
+#main-content article > header .flex { justify-content: center; }
+
+/* Seznamy: vlastní texty výrazně, texty odjinud menší a šedé */
+.list-heading { margin: 3rem 0 1.25rem; font-size: .95rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+.list-year { margin: 1.5rem 0 .5rem; font-size: .85rem; color: rgb(var(--color-neutral-500)); }
+.item a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.item small { font-size: .75rem; font-weight: 400; }
+.item-meta { color: rgb(var(--color-neutral-500)); }
+.item-own { margin: 1.75rem 0; }
+.item-own h3 { font-size: 1.75rem; line-height: 1.25; font-weight: 800; }
+.item-own .item-meta { margin-top: .35rem; font-size: .9rem; }
+.item-elsewhere { margin: 1rem 0; color: rgb(var(--color-neutral-500)); }
+.item-elsewhere h3 { font-size: 1rem; line-height: 1.4; font-weight: 400; }
+.item-elsewhere h3 a:hover { color: rgb(var(--color-neutral-900)); }
+.item-elsewhere .item-meta { font-size: .8rem; line-height: 1.4; }
+.dark .item-elsewhere, .dark .item-meta, .dark .list-year { color: rgb(var(--color-neutral-400)); }
+.dark .item-elsewhere h3 a:hover { color: rgb(var(--color-neutral)); }
+
+.filters .filter-podtemata { margin-top: .75rem; font-size: .85rem; color: rgb(var(--color-neutral-500)); }
+.dark .filters .filter-podtemata { color: rgb(var(--color-neutral-400)); }
+
+/* Saturn v textu (assets/js/saturn.js) */
+.saturn { position: relative; }
+.saturn-ring { position: absolute; top: 0; left: 0; opacity: .8; pointer-events: none; }
+.saturn-ring svg { display: block; width: 100%; height: 100%; }
+.saturn-ring svg * { vector-effect: non-scaling-stroke; }
+.saturn-ring circle, .saturn-ring path { stroke-width: 1.25px; }
+.saturn-line { white-space: nowrap; }
+.saturn-line > span { display: inline-block; }
+.saturn p > i, .saturn-line > i { font-size: 0; }
+
+/* Popisek obrázku pod titulkem: odkaz na zdroj ve stejné šedé jako text, čitelný i v tmavém režimu */
+#main-content article > header figcaption { color: rgb(var(--color-neutral-500)); }
+.dark #main-content article > header figcaption { color: rgb(var(--color-neutral-400)); }
+#main-content article > header figcaption a { color: inherit; font-weight: 400; }
+
+/* Tmavé i posuvníky a další prvky prohlížeče */
+:root { color-scheme: dark; }
+
+/* Štítky: sbalené pod nenápadným odkazem */
+.filters { margin: .75rem 0 1.5rem; }
+.filters summary { display: inline-block; cursor: pointer; font-size: .85rem; color: rgb(var(--color-neutral-400)); list-style: none; }
+.filters summary::-webkit-details-marker { display: none; }
+.filters summary::after { content: " +"; }
+.filters[open] summary::after { content: " −"; }
+.filters summary:hover { color: rgb(var(--color-neutral)); }
+.filters p { font-size: .85rem; color: rgb(var(--color-neutral-400)); }
+
+/* Obrázek na úvodní stránce */
+.home-image { margin: 0 auto 2rem; }
+.home-image img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
+.home-image figcaption { margin-top: .6rem; font-size: .8rem; color: rgb(var(--color-neutral-400)); }
+.home-image figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }

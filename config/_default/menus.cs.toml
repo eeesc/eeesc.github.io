@@ -1,0 +1,39 @@
+[[main]]
+  name = "Texty"
+  pageRef = "texty"
+  weight = 10
+[[main]]
+  name = "About"
+  pageRef = "about"
+  weight = 20
+
+# Vlastní projekty / own projects
+[[projects]]
+  name = "Bangery 2026"
+  url = "https://eeesc.github.io/playlist/"
+  weight = 10
+[[projects]]
+  name = "Databáze českého filmového zvuku, NFA"
+  url = "https://zvuk.nfa.cz"
+  weight = 20
+
+# ZÁSTUPNÉ ODKAZY / PLACEHOLDERS: nahraďte "#" skutečnou adresou. Dokud je tam "#", ikona se na webu neukazuje.
+# Ikony: themes/congo/assets/icons
+[[social]]
+  name = "Instagram"
+  url = "#"
+  weight = 10
+  [social.params]
+    icon = "instagram"
+[[social]]
+  name = "Bluesky"
+  url = "#"
+  weight = 20
+  [social.params]
+    icon = "bluesky"
+[[social]]
+  name = "LinkedIn"
+  url = "#"
+  weight = 30
+  [social.params]
+    icon = "linkedin"

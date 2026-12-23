@@ -1,0 +1,2 @@
+{{/* Vrací true u textů, které vyšly jinde (mají médium nebo odkaz ven). */}}
+{{ return or (gt (len (.Params.media | default slice)) 0) (ne (.Params.externalUrl | default .Params.originalUrl | default "") "") }}

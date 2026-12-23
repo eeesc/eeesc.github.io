@@ -1,0 +1,28 @@
+{{/* Nahrazuje šablonu Congo: přidává médium, přístup, odkaz na originál a označení překladu. */}}
+{{ $page := . }}{{ $single := false }}
+{{ if reflect.IsMap . }}{{ $page = .context }}{{ $single = eq .scope "single" }}{{ end }}
+{{ with $page }}
+  {{ $p := .Params }}
+  {{ $link := $p.externalUrl | default $p.originalUrl }}
+  {{ $parts := slice }}
+  {{ if and (not .Date.IsZero) (ne $p.showDate false) }}{{ $parts = $parts | append ($p.datumText | default (partial "meta/date.html" .Date)) }}{{ end }}
+  {{ with $p.media }}{{ $parts = $parts | append (trim (printf "%s %s" (delimit . ", ") ($p.cislo | default "")) " ") }}{{ end }}
+  {{ with $p.poznamka }}{{ $parts = $parts | append . }}{{ end }}
+  {{ with $p.spoluautor }}{{ $parts = $parts | append . }}{{ end }}
+  {{ if eq $p.pristup "clenove" }}{{ $parts = $parts | append (i18n "members") }}{{ end }}
+  {{ if eq $p.pristup "tisk" }}{{ $parts = $parts | append (i18n "print") }}{{ end }}
+  {{ $jazyk := $p.jazyk | default "cs" }}
+  {{ if and (or $link $p.jazyk) (ne .Lang $jazyk) }}{{ $parts = $parts | append (i18n (printf "lang_%s" $jazyk)) }}{{ end }}
+  {{ if ne .Lang site.Language.Lang }}{{ $parts = $parts | append (i18n (printf "lang_%s" .Lang)) }}{{ end }}
+  {{ if and (ne $p.showReadingTime false) (gt .ReadingTime 0) }}{{ $parts = $parts | append (partial "meta/reading-time.html" .) }}{{ end }}
+  <div>{{ delimit $parts " · " | safeHTML }}{{ if and $single .Draft }} {{ partial "badge.html" (i18n "article.draft") }}{{ end }}</div>
+  {{ if $single }}
+    {{ with $link }}
+      <p class="read-original"><a href="{{ . }}" rel="external">{{ i18n "read_at" (dict "Outlet" (index $p.media 0)) }}{{ if eq $p.pristup "clenove" }} ({{ i18n "members" }}){{ end }} ↗</a></p>
+    {{ end }}
+    {{ if $p.strojovyPreklad }}
+      <p class="machine-note">{{ i18n "machine" }}
+        {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}">{{ i18n "original" }}</a>{{ end }}</p>
+    {{ end }}
+  {{ end }}
+{{ end }}

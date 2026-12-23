@@ -1,0 +1,12 @@
+{{ partial "home/obrazek.html" . }}
+{{ $texts := partial "rozdelit.html" (where .Site.RegularPages "Section" "texty") }}
+<section class="prose dark:prose-invert">{{ .Content }}</section>
+{{ with $texts.own }}
+  <h2 class="list-heading">{{ i18n "own" }}</h2>
+  {{ range . }}{{ partial "article-link.html" . }}{{ end }}
+{{ end }}
+{{ with $texts.elsewhere }}
+  <h2 class="list-heading">{{ i18n "elsewhere" }}</h2>
+  {{ range first site.Params.homepage.recentLimit . }}{{ partial "article-link.html" . }}{{ end }}
+{{ end }}
+{{ with .Site.GetPage "/texty" }}<p class="all-link"><a href="{{ .RelPermalink }}">{{ i18n "all" }} →</a></p>{{ end }}
