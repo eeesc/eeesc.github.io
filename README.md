@@ -71,3 +71,7 @@ python3 scripts/navstevy.py
 ```
 
 Když přejmenujete soubor textu, začne se počítat od nuly. Místní náhled se nepočítá.
+
+## RSS
+
+Ikona v menu a odkaz „Odebírat“ pod titulkem původních textů vedou na stránku Odběr (`content/odber/`). Na ní i v zápatí každé stránky jsou dva kanály: jen původní texty (`/texty/own.xml`, `/en/writing/own.xml`) a všechny texty (`/texty/index.xml`, `/en/writing/index.xml`). Plní se samy, nový text se v nich objeví po zveřejnění webu. V kanálu je vždy nejvýš 30 nejnovějších textů.

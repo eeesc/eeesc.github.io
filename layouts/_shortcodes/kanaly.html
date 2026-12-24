@@ -1,0 +1,26 @@
+{{- /* Dva kanály RSS s tlačítkem na zkopírování adresy */ -}}
+{{- with site.GetPage "/texty" -}}
+{{- $texty := . -}}
+<div class="feeds not-prose">
+{{- range slice (dict "format" "own" "name" (i18n "rss_own")) (dict "format" "rss" "name" (i18n "rss_all")) }}
+{{- $feed := $texty.OutputFormats.Get .format }}
+<div class="feed">
+<h2>{{ .name | strings.FirstUpper }}</h2>
+<a href="{{ $feed.RelPermalink }}">{{ $feed.Permalink }}</a>
+<button type="button" data-copy="{{ $feed.Permalink }}" data-done="{{ i18n "copied" }}">{{ i18n "copy" }}</button>
+</div>
+{{- end }}
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  if (!navigator.clipboard) { b.hidden = true; return; }
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(b.dataset.copy).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 2000);
+    });
+  });
+});
+</script>
+{{- end -}}

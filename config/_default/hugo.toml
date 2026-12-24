@@ -13,6 +13,12 @@ capitalizeListTitles = false
 [outputs]
   home = ["HTML", "RSS"]
 
+# Druhý kanál RSS jen s původními texty (zapnutý v content/texty/_index*.md)
+[outputFormats.own]
+  mediaType = "application/rss+xml"
+  baseName = "own"
+  isPlainText = false
+
 [taxonomies]
   medium = "media"
   tema = "temata"

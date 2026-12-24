@@ -16,6 +16,9 @@
   {{ if ne .Lang site.Language.Lang }}{{ $parts = $parts | append (i18n (printf "lang_%s" .Lang)) }}{{ end }}
   {{ if and (ne $p.showReadingTime false) (gt .ReadingTime 0) }}{{ $parts = $parts | append (partial "meta/reading-time.html" .) }}{{ end }}
   <div>{{ delimit $parts " · " | safeHTML }}{{ if and $single .Draft }} {{ partial "badge.html" (i18n "article.draft") }}{{ end }}</div>
+  {{ if and $single (eq .Section "texty") }}{{ with site.GetPage "/odber" }}
+    <p class="subscribe"><a href="{{ .RelPermalink }}" data-count="odber">{{ partial "icon.html" "rss" }} {{ i18n "subscribe" }}</a></p>
+  {{ end }}{{ end }}
   {{ if $single }}
     {{ with $link }}
       <p class="read-original"><a href="{{ . }}" rel="external">{{ i18n "read_at" (dict "Outlet" (index $p.media 0)) }}{{ if eq $p.pristup "clenove" }} ({{ i18n "members" }}){{ end }} ↗</a></p>

@@ -1,1 +1,6 @@
 {{ with resources.Get "js/pocitadlo.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{/* Aby kanály našla sama i čtečka RSS, když do ní někdo vloží adresu webu */}}
+{{ $texty := site.GetPage "/texty" }}{{ if ne . $texty }}{{ with $texty }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ i18n "rss_all" }}" href="{{ (.OutputFormats.Get "rss").Permalink }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ i18n "rss_own" }}" href="{{ (.OutputFormats.Get "own").Permalink }}">
+{{ end }}{{ end }}

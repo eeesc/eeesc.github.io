@@ -1,0 +1,7 @@
+{{/* Odběr přes RSS: dva kanály, na každé stránce */}}
+{{ with site.GetPage "/texty" }}
+  <p class="rss">RSS:
+    <a href="{{ (.OutputFormats.Get "own").RelPermalink }}">{{ i18n "rss_own" }}</a> ·
+    <a href="{{ (.OutputFormats.Get "rss").RelPermalink }}">{{ i18n "rss_all" }}</a>
+  </p>
+{{ end }}

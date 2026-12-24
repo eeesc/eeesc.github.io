@@ -53,11 +53,12 @@ def show(heading, rows):
 
 all_texts = list(texts())
 projects = [("playlist", "Bangery 2026"), ("zvuk.nfa.cz", "Databáze českého filmového zvuku, NFA")]
-keys = ["navstevy"] + ["klik-" + k for k, _ in projects] + [("klik-" if ext else "cteni-") + k for k, _, ext in all_texts]
+keys = ["navstevy", "klik-odber"] + ["klik-" + k for k, _ in projects] + [("klik-" if ext else "cteni-") + k for k, _, ext in all_texts]
 with ThreadPoolExecutor(8) as pool:
     n = dict(zip(keys, pool.map(get, keys)))
 
 print(f"Návštěvy webu: {n['navstevy']}")
+print(f"Kliknutí na odběr (RSS): {n['klik-odber']}")
 show("Čtení původních textů", [(n["cteni-" + k], t) for k, t, ext in all_texts if not ext])
 show("Kliknutí na projekty", [(n["klik-" + k], t) for k, t in projects])
 show("Kliknutí na texty odjinud", [(n["klik-" + k], t) for k, t, ext in all_texts if ext])

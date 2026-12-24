@@ -1,0 +1,20 @@
+{{/* Kanál RSS. Předává se page, title a pages. */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0">
+  <channel>
+    <title>{{ with .title }}{{ . }} | {{ end }}{{ site.Title }}</title>
+    <link>{{ .page.Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>{{ .page.Lang }}</language>
+    {{- range first 30 .pages }}
+    {{- $link := .Params.externalUrl | default .Permalink }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ $link }}</link>
+      <guid>{{ $link }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ .Summary | plainify | htmlUnescape | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

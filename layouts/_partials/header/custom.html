@@ -7,6 +7,7 @@
     {{/* Sítě se zástupným odkazem "#" se neukazují */}}
     {{ with where .Site.Menus.social "URL" "ne" "#" }}<span class="site-social">
       {{ range . }}<a href="{{ .URL }}" rel="me" title="{{ .Name }}" aria-label="{{ .Name }}">{{ partial "icon.html" .Params.icon }}</a>{{ end }}
+      {{ with site.GetPage "/odber" }}<a href="{{ .RelPermalink }}" data-count="odber" title="{{ .Title }} (RSS)" aria-label="{{ .Title }} (RSS)">{{ partial "icon.html" "rss" }}</a>{{ end }}
     </span>{{ end }}
     {{/* Jazyk: překlad téže stránky, jinak úvodní stránka druhého jazyka */}}
     {{ range where .Site.Home.AllTranslations "Lang" "ne" .Lang }}

@@ -82,3 +82,19 @@ body footer > .flex { flex-direction: column; }
 /* Starší texty odjinud, sbalené */
 .more { margin-top: 2rem; }
 .more summary { font-size: 1rem; }
+
+/* Odběr RSS v zápatí */
+.rss { margin-top: 1rem; font-size: .85rem; color: rgb(var(--color-neutral-400)); }
+.rss a { text-decoration: underline; text-underline-offset: 3px; }
+.rss a:hover { color: rgb(var(--color-neutral)); }
+
+/* Odkaz na odběr pod titulkem a stránka Odběr */
+.subscribe { margin-top: .75rem; }
+.subscribe a { color: rgb(var(--color-neutral)); }
+.subscribe a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.feed { margin: 2rem 0; }
+.feed h2 { font-size: 1.25rem; font-weight: 800; }
+.feed a { display: block; margin: .35rem 0 .75rem; font-size: .9rem; color: rgb(var(--color-neutral-400)); overflow-wrap: anywhere; }
+.feed a:hover { color: rgb(var(--color-neutral)); }
+.feed button { padding: .3rem .9rem; font-size: .9rem; border: 1px solid rgb(var(--color-neutral-400)); }
+.feed button:hover { border-color: rgb(var(--color-neutral)); }
