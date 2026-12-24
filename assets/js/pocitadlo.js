@@ -18,7 +18,7 @@
   if (text) once("cteni-" + text);
   function onLink(e) {
     if (e.type === "auxclick" && e.button !== 1) return; // prostřední tlačítko ano, pravé ne
-    var a = e.target.closest && e.target.closest("a[data-count]");
+    var a = e.target.closest && e.target.closest("[data-count]");
     if (a) hit("klik-" + a.getAttribute("data-count"));
   }
   document.addEventListener("click", onLink);

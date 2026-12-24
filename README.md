@@ -70,6 +70,8 @@ Zveřejněný web počítá anonymně návštěvy, čtení původních textů a 
 python3 scripts/navstevy.py
 ```
 
+U RSS se počítá, kolikrát někdo zkopíroval nebo otevřel adresu kanálu, a skript se zeptá Feedly, kolik tam má kanál odběratelů. Celkový počet odběratelů RSS zjistit nejde, ostatní čtečky ho nezveřejňují.
+
 Když přejmenujete soubor textu, začne se počítat od nuly. Místní náhled se nepočítá.
 
 ## RSS

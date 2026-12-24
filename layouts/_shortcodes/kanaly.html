@@ -2,12 +2,12 @@
 {{- with site.GetPage "/texty" -}}
 {{- $texty := . -}}
 <div class="feeds not-prose">
-{{- range slice (dict "format" "own" "name" (i18n "rss_own")) (dict "format" "rss" "name" (i18n "rss_all")) }}
+{{- range slice (dict "format" "own" "key" "rss-own" "name" (i18n "rss_own")) (dict "format" "rss" "key" "rss-all" "name" (i18n "rss_all")) }}
 {{- $feed := $texty.OutputFormats.Get .format }}
 <div class="feed">
 <h2>{{ .name | strings.FirstUpper }}</h2>
-<a href="{{ $feed.RelPermalink }}">{{ $feed.Permalink }}</a>
-<button type="button" data-copy="{{ $feed.Permalink }}" data-done="{{ i18n "copied" }}">{{ i18n "copy" }}</button>
+<a href="{{ $feed.RelPermalink }}" data-count="{{ .key }}">{{ $feed.Permalink }}</a>
+<button type="button" data-count="{{ .key }}" data-copy="{{ $feed.Permalink }}" data-done="{{ i18n "copied" }}">{{ i18n "copy" }}</button>
 </div>
 {{- end }}
 </div>
