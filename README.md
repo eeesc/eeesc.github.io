@@ -31,12 +31,16 @@ Repozitář pro bezplatné GitHub Pages musí být veřejný, takže v něm budo
 
 ## Úvodní stránka a obrázek
 
-Hlavní adresa a `/texty/` ukazují totéž: obrázek, úvodní text, filtr, původní texty a nejnovější texty odjinud; starší se rozkliknou (počet nastavuje `recentLimit` v `config/_default/params.toml`). Šablona je `layouts/_partials/prehled.html`, úvodní text je v `content/texty/_index.md` a `_index.en.md`.
+Hlavní adresa a `/texty/` ukazují totéž: obrázek, úvodní text, filtr, původní texty, můj výběr textů odjinud a pod ním všechny texty odjinud podle data; starší se rozkliknou (počet nastavuje `recentLimit` v `config/_default/params.toml`). Šablona je `layouts/_partials/prehled.html`, úvodní text je v `content/texty/_index.md` a `_index.en.md`.
 
 1. Nový obrázek uložte do `assets/uvodni/` (ideálně aspoň 1600 px na šířku).
 2. V `data/uvodni_obrazek.yaml` přepište název souboru, popisek, popis pro nevidomé a odkaz na zdroj.
 
 Zmenšení pro mobil a počítač udělá web sám. Starší obrázky můžete ve složce nechat.
+
+## Výběr textů odjinud
+
+Texty nahoře v sekci „Vyšlo jinde“ určuje `data/vyber.yaml`: názvy složek z `content/texty/` v pořadí, v jakém se mají ukázat. Zůstávají i v seznamu „Chronologicky“.
 
 ## Obrázek pod titulkem
 

@@ -1,0 +1,7 @@
+# Můj výběr nahoře v sekci „Vyšlo jinde“, v pořadí, v jakém se zobrazí.
+# Píše se název složky textu z content/texty/. Prázdný seznam ([]) výběr skryje.
+texty:
+  - acousmatic-echoes
+  - hildur-gudnadottir
+  - stojime-spolu-v-kruhu
+  - filmovy-zvuk-v-materialovych-manifestacich

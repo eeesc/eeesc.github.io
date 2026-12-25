@@ -11,6 +11,17 @@
 {{ with $texts.elsewhere }}
   {{ $limit := site.Params.homepage.recentLimit | default 10 }}
   <h2 class="list-heading">{{ i18n "elsewhere" }}</h2>
+  {{/* Ruční výběr z data/vyber.yaml; pod ním celý seznam podle data */}}
+  {{ $all := . }}{{ $picks := slice }}
+  {{ range hugo.Data.vyber.texty }}
+    {{ $slug := . }}{{ $found := false }}
+    {{ range $all }}{{ if and .File (eq .File.ContentBaseName $slug) }}{{ $picks = $picks | append . }}{{ $found = true }}{{ end }}{{ end }}
+    {{ if not $found }}{{ warnf "data/vyber.yaml: text %q mezi texty odjinud není (%s)" $slug site.Language.Lang }}{{ end }}
+  {{ end }}
+  {{ with $picks }}
+    {{ range . }}{{ partial "article-link.html" . }}{{ end }}
+    <h2 class="list-heading">{{ i18n "chronological" }}</h2>
+  {{ end }}
   {{ range first $limit . }}{{ partial "article-link.html" . }}{{ end }}
   {{ with after $limit . }}
     <details class="more">
